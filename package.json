@@ -1,0 +1,22 @@
+{
+  "name": "espresso",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "pnpm --parallel --filter './server' --filter './frontend' dev",
+    "build": "pnpm --filter '@espresso/schemas' build && pnpm --parallel --filter './server' --filter './frontend' build",
+    "lint": "pnpm -r lint",
+    "test:unit": "pnpm -r test:unit",
+    "test:integration": "pnpm --filter './server' test:integration",
+    "test:e2e": "pnpm --filter './e2e' test:e2e",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.3"
+  }
+}

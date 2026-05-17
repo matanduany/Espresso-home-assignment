@@ -1,0 +1,33 @@
+# Build from monorepo root: docker build -f server/Dockerfile.prod .
+
+# ---- Build stage ----
+FROM node:20-alpine AS builder
+RUN npm install -g pnpm
+WORKDIR /app
+
+# Install all workspace deps (needed to build shared schemas + server)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/schemas ./packages/schemas
+COPY server ./server
+
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @espresso/schemas build
+RUN pnpm --filter @espresso/server exec prisma generate
+RUN pnpm --filter @espresso/server build
+
+# ---- Runtime stage ----
+FROM node:20-alpine
+RUN apk add --no-cache openssl && \
+    addgroup -S app && adduser -S app -G app && npm install -g pnpm
+
+WORKDIR /app
+
+# Copy the full built tree so prisma migrate can run at startup
+COPY --chown=app:app --from=builder /app /app
+
+WORKDIR /app/server
+USER app
+EXPOSE 3000
+
+# Migrate first, then start. On a free-tier VM this is fast and safe.
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/index.js"]

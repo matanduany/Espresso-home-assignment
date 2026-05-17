@@ -1,0 +1,12 @@
+FROM node:20-alpine
+
+RUN npm install -g pnpm tsx
+
+WORKDIR /app
+
+COPY package.json ./
+RUN pnpm install
+
+EXPOSE 3000
+
+CMD ["tsx", "watch", "src/index.ts"]

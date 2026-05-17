@@ -1,0 +1,21 @@
+title,description,site,severity,status,createdAt
+Missing consent form,Consent form not in file for patient 003,Site-101,major,open,2025-05-01T09:00:00Z
+Late visit,Visit week 4 occurred on week 6,Site-202,minor,in_progress,2025-05-03T12:30:00Z
+Drug temp excursion,IP stored above max temp for 6 hours,Site-101,critical,open,2025-05-10T08:15:00Z
+Unblinded email,Coordinator emailed treatment arm to CRA,Site-303,major,resolved,2025-05-14T16:00:00Z
+Protocol deviation – eligibility,Patient enrolled despite failing inclusion criterion 3b,Site-101,critical,open,2025-05-02T14:20:00Z
+Missed AE reporting window,Adverse event reported 10 days after onset (window is 5 days),Site-202,major,in_progress,2025-05-05T09:45:00Z
+Source data discrepancy,eCRF visit date differs from source record by 3 days,Site-303,minor,open,2025-05-06T11:00:00Z
+Incorrect lab kit used,Patient blood draw used a serum tube instead of EDTA,Site-404,major,open,2025-05-07T08:30:00Z
+Expired IP dispensed,Investigational product with lot EX-7712 dispensed after expiry date,Site-101,critical,resolved,2025-05-08T13:15:00Z
+Missing visit window documentation,Visit 6 lacked required protocol window calculation form,Site-202,minor,resolved,2025-05-09T10:00:00Z
+Randomization error,Patient randomized to wrong arm due to IVRS entry error,Site-505,critical,open,2025-05-11T07:50:00Z
+SAE not reported to IRB,Serious adverse event not forwarded to IRB within 7 days,Site-303,critical,in_progress,2025-05-12T16:40:00Z
+Broken cold chain,Refrigerator temperature alarm triggered for 4 hours overnight,Site-404,major,open,2025-05-13T06:00:00Z
+Incomplete physical exam,Neurological assessment fields left blank at baseline visit,Site-101,minor,open,2025-05-13T09:30:00Z
+Lab sample hemolyzed,Sample hemolyzed on arrival; re-draw not performed within window,Site-202,minor,in_progress,2025-05-14T11:20:00Z
+Concomitant medication not recorded,Prohibited concomitant medication use not documented in eCRF,Site-505,major,open,2025-05-14T14:00:00Z
+Delegation log outdated,Study coordinator performing tasks not listed on delegation log,Site-303,minor,resolved,2025-05-04T15:10:00Z
+Training record missing,Site pharmacist has no GCP training record on file,Site-404,minor,open,2025-05-04T08:00:00Z
+Patient withdrew consent late,Withdrawal of consent not documented until 14 days after patient request,Site-101,major,resolved,2025-05-03T17:30:00Z
+Double dosing event,Patient received two doses of IP on day 15 due to scheduling error,Site-202,critical,in_progress,2025-05-15T09:00:00Z

@@ -1,0 +1,7 @@
+title,description,site,severity,status
+Good issue one,Valid description,Site-101,minor,open
+Good issue two,Another valid description,Site-202,major,in_progress
+Good issue three,Yet another valid one,Site-303,critical,resolved
+Good issue four,And another one,,minor,open
+,Missing title - this row should fail,Site-101,minor,open
+Good issue six but bad severity,Description here,Site-101,high,open

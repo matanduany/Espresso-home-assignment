@@ -1,0 +1,37 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Severity {
+  minor
+  major
+  critical
+}
+
+enum Status {
+  open
+  in_progress
+  resolved
+}
+
+model Issue {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title       String    @db.VarChar(200)
+  description String
+  site        String?   @db.VarChar(50)
+  severity    Severity
+  status      Status    @default(open)
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @db.Timestamptz
+  deletedAt   DateTime? @db.Timestamptz
+
+  @@index([deletedAt, status, severity, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("issues")
+}

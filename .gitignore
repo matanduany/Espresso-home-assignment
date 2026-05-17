@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output (per-package, explicit — don't use bare dist/ which would catch schemas/dist too)
+server/dist/
+frontend/dist/
+e2e/dist/
+packages/*/dist/*.js.map
+packages/*/dist/*.d.ts.map
+# Keep packages/schemas/dist/ committed — workspace consumers need the compiled files after clone
+
+# Secrets — never commit real env files
+.env
+.env.local
+.env.prod
+.env.*.local
+
+# Test & coverage
+coverage/
+playwright-report/
+test-results/
+
+# OS / IDE
+.DS_Store
+.turbo/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+/tmp
+/out-tsc
